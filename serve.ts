@@ -1,5 +1,4 @@
-// Tiny static server for local play:  node serve.ts
-// Serves game/ on http://localhost:8080 (ES modules need HTTP, not file://).
+// Tiny static server for local play:  node serve.ts  →  http://localhost:8321
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -11,22 +10,17 @@ const types: Record<string, string> = {
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json',
-  '.jpg': 'image/jpeg',
-  '.png': 'image/png',
 };
-const port = Number(process.env.PORT || 8080);
 
 createServer(async (req, res) => {
+  const path = normalize(decodeURIComponent((req.url ?? '/').split('?')[0]));
+  const file = join(root, path === '/' ? 'index.html' : path);
+  if (!file.startsWith(root)) { res.writeHead(403).end('nope'); return; }
   try {
-    const url = new URL(req.url || '/', 'http://localhost');
-    const rel = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');
-    const path = join(root, rel === '/' || rel === '.' ? 'index.html' : rel);
-    if (!path.startsWith(root)) throw new Error('outside root');
-    const body = await readFile(path);
-    res.writeHead(200, { 'content-type': types[extname(path)] || 'application/octet-stream' });
+    const body = await readFile(file);
+    res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
     res.end(body);
   } catch {
-    res.writeHead(404, { 'content-type': 'text/plain' });
-    res.end('not found');
+    res.writeHead(404).end('not found');
   }
-}).listen(port, () => console.log(`Second Look at http://localhost:${port}`));
+}).listen(8321, () => console.log('Second Look at http://localhost:8321'));

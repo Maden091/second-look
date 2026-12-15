@@ -1,98 +1,83 @@
-[![make.fun · best-spot-the-difference-game-20261215-0400](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
-[![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Maden091/second-look/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
-[![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Maden091/second-look/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
-
 # Second Look
 
 [![make.fun bounty](https://img.shields.io/badge/make.fun-best--spot--the--difference--game-orange)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![no build step](https://img.shields.io/badge/build-none%20needed-green)](#run-it)
 
-A spot-the-difference game for the [make.fun "best spot the difference
-game" bounty](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400),
-played like a proofreader at a paper desk. Four pictures are each
-printed twice — **the original** and **the copy** — and eight details
-have quietly changed between the two printings. Circle every change
-in red pencil before the clock runs out.
+Four pictures, printed twice. Eight sneaky differences in every copy.
+One of them is already staring at you — the title screen shows the two
+kitchen panels side by side with the cat's brand-new party hat circled
+in red pencil, and the first picture starts the moment you press play.
 
 ![Second Look gameplay](screenshots/1-play.jpg)
 
-## How to play
+## How it plays
 
-- **Compare the same spot twice.** The cursor ring mirrors across
-  both sheets: wherever you point on one picture, a red ring marks
-  the matching place on the other, so your eye never loses its place
-  crossing the gutter.
-- **Click either picture** to claim a difference. A correct claim is
-  circled in red pencil on *both* sheets and named in the list below
-  ("the cat's bell", "apple or pear"). A wrong mark costs **four
-  seconds** and breaks your streak; re-clicking a circled spot is
-  free.
-- **Streaks pay.** Consecutive finds without a mistake are worth
-  100, 120, 140 … points, and leftover time converts at five points
-  a second when the scene is finished.
-- **Hints** (H, three per scene) make the pencil hover over one
-  unfound difference for a few seconds, at a cost of 50 points.
-- **The clock is real.** Run out and the scene ends with the missed
-  differences dashed on both sheets, so you can see exactly what
-  your eye skipped. Pausing (P) covers the pictures — no free looks.
-- **Stars** per scene (up to three) and best scores are kept between
-  visits. Finish all four scenes for the full proofed set.
+- **Four scenes, four moods**: a sunny kitchen (coral and teal), a night
+  platform (indigo and amber), a garden party (cream and green), and a
+  harbour morning (deep teal and coral). Each is drawn in code on a
+  canvas; the right-hand copy runs the same drawing with eight switches
+  flipped.
+- **Differences you can actually see**: a kettle changes colour, the
+  apples become oranges, a sunflower vanishes, the boat gets renamed
+  SS NOODLE. Whole objects and whole colours, readable at thumbnail
+  size — the hunt is in the looking, not in squinting at pixels.
+- **Click either picture.** Your cursor is mirrored in both panels, a
+  find gets circled in red pencil on both copies, and the spine between
+  the panels counts down what's still hiding. A ticker tells you what
+  changed ("The cat got a party hat.").
+- **Feedback with a pulse**: expanding rings, floating score, a streak
+  bonus that grows with consecutive finds, and a red cross plus a gentle
+  two-second cost for a wrong click. Three minutes per picture; the
+  timer only turns red in the last half minute.
+- **Hints that help**: three per picture, a pulsing gold ring on both
+  copies, minus forty points. Pause covers the pictures, so no peeking.
+- **Keyboard fully supported**: arrows or WASD move a crosshair, Tab
+  swaps panels, Enter guesses, H hints, P pauses, M mutes, R restarts.
+- **Sound is procedural** WebAudio — soft chimes that climb with your
+  streak, no audio files. Stars and a best score persist locally.
 
-## The four pictures
-
-| Scene | Picture | Clock |
-|---|---|---|
-| Kiosk at Opening Time | a morning street: awning, jars, a cat with a bell | 2:30 |
-| The Pantry Shelf | breakfast things: teapot steam, bottles, plates | 2:45 |
-| Last Train Platform | platform 2 after dark: signal, moon, suitcase | 3:00 |
-| Greenhouse Morning | hanging vines, a butterfly, a dripping watering can | 3:15 |
-
-Every scene is drawn in code on canvas — the copy is the same drawing
-with eight deliberate branches, so the differences are defined by the
-scene data, never by two hand-made images drifting apart.
-
-## Controls
-
-- **Mouse:** point to compare, click to circle.
-- **Keyboard:** arrow keys or WASD move the ring, **Tab** switches
-  sheet, **Enter** or **Space** marks, **H** hint, **P** pause,
-  **R** restart, **M** mute, **1–4** pick a scene from the menu.
-- Sound is procedural WebAudio — pencil scribbles, soft thuds, a
-  small chime per find. No audio files.
+![Title screen](screenshots/2-title.jpg)
+![Night Platform](screenshots/3-platform.jpg)
+![Scene complete](screenshots/4-complete.jpg)
 
 ## Run it
 
+No build step, no dependencies. Serve the `game/` folder any way you
+like, or use the bundled server (Node 22+):
+
 ```sh
-node serve.ts        # then open http://localhost:8080
+node serve.ts          # http://localhost:8321
 ```
 
-Or serve `game/` with any static file server. Plain HTML and
-JavaScript with **no build step, no libraries, no external assets
-and no network requests** — every pixel and sound is generated in
-code. (Opening `game/index.html` via `file://` will not work in
-Chrome because ES modules require HTTP; use `serve.ts`.)
+Deterministic screenshot states are built in:
+`?shot=title`, `?shot=play`, `?shot=platform`, `?shot=complete`.
 
-To hand the entry in exactly as the grader does:
+## Hand-in
 
 ```sh
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-This copies `game/` and `screenshots/` to `out/` and writes
-`out/dossier.json` via the vendored make.fun library.
+This copies `game/` and `screenshots/` into `out/` and builds
+`out/dossier.json` with the vendored make.fun library under the same
+caps the scorer enforces.
 
-Deterministic screenshot states: `?shot=play|title|platform|complete`
-(see `shots.json`).
-
-## Structure
+## Layout
 
 ```
-main.ts                  entry program: copies game/ + screenshots/, writes dossier.json
-serve.ts                 tiny static server for local play
+main.ts                  hand-in entrypoint (guards + dossier)
+serve.ts                 local static server
+game/index.html          canvas shell
+game/src/main.js         engine: screens, input, scoring, sound
+game/src/scenes.js       the four pictures, each drawn twice from one function
+screenshots/             four renders of the real game
 vendor/makefun-game.ts   make.fun kit library, unchanged
-game/index.html          page shell and canvas
-game/src/main.js         engine: desk, mirror ring, pencil marks, clock, sound
-game/src/scenes.js       the four pictures and their eight differences each
-screenshots/             1-play (cover), 2-title, 3-platform, 4-complete
 ```
+
+## Design notes
+
+Print-shop proof sheets: cream paper, ink navy, one red pencil. The
+chrome stays quiet so the pictures carry the colour, and each scene
+owns a palette the others don't touch. UI never sits on top of the art —
+header, spine, and footer frame the panels instead of covering them.

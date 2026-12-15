@@ -1,17 +1,11 @@
-// Second Look — entry program for the make.fun spot-the-difference
-// bounty (Node 22+, standard library only).
+// Second Look v2 — hand-in entrypoint (Node 22+, no dependencies).
 //
-// The game itself is the static site in game/: one page, two ES
-// modules, no build step and no network requests. Every scene is
-// drawn in code on canvas, so there are no image assets to ship.
-// This program hands the entry in the way the grader runs it: copy
-// game/ and screenshots/ into the output directory, then write
-// dossier.json through the vendored make.fun library so the judge
-// reads the same summary the scorer will.
+// Copies the playable game and its screenshots into the output folder,
+// then asks the vendored make.fun library to build dossier.json there
+// under the same caps the scorer enforces, so a local run refuses
+// exactly what submission would refuse.
 //
-// Local rehearsal, outside the grader container:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-// Play it locally with:  node serve.ts   (then open the printed address)
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -21,10 +15,6 @@ import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-g
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// The scorer's caps for a game bounty of this shape: at most four
-// screenshots of 256 KiB each, a bounded game/ tree, and a text
-// budget for the dossier. Declaring them here means a local run
-// refuses exactly what the scorer would refuse, before submission.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
@@ -34,32 +24,25 @@ const caps: DossierCaps = {
 };
 
 function handIn(): void {
-  // Fail loudly and locally if the page the browser opens is missing,
-  // rather than handing the grader an entry with no front door. The
-  // screenshot folder gets the same treatment: an entry whose cover
-  // shots never rendered should stop here, not at the scorer.
-  if (!existsSync(join(here, 'game', 'index.html'))) {
-    throw new DossierError('game/index.html is missing (the page a browser opens, at game/ root)');
-  }
-  if (!existsSync(join(here, 'screenshots', '1-play.jpg'))) {
-    throw new DossierError('screenshots/1-play.jpg is missing (the cover shot judges see first)');
+  // Fail loudly here, with a path a human can act on, instead of
+  // shipping a dossier whose game cannot start or whose cover is gone.
+  for (const required of ['game/index.html', 'screenshots/1-play.jpg']) {
+    if (!existsSync(join(here, required))) {
+      throw new Error(`missing ${required} — run from the entry root, screenshots included`);
+    }
   }
   mkdirSync(out, { recursive: true });
   cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
-  mkdirSync(join(out, 'screenshots'), { recursive: true });
-  if (existsSync(join(here, 'screenshots'))) {
-    cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
-  }
+  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
   writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
+  console.log(`Second Look: game/, screenshots/ and dossier.json written to ${out}`);
 }
 
 try {
   handIn();
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
-  // The grader keeps a run's output from us, so this message is where
-  // a refusal gets read and fixed before anything is submitted.
-  console.error(`main.ts: no dossier.json written: ${err.message}`);
-  console.error('Check screenshots/ (max 4, each under 256 KiB) and the game/ tree size.');
+  console.error(`Second Look: no dossier.json written — ${err.message}`);
+  console.error('Fix the cap above (screenshot size/count or game tree) and run again.');
   process.exitCode = 1;
 }
