@@ -1,87 +1,46 @@
-[![make.fun · best-spot-the-difference-game-20261215-0400](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
-[![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Maden091/second-look/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
-[![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Maden091/second-look/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
+# Second Look (v3)
 
-# Second Look
+A vibrant, comedy-first **Spot the Difference** browser game rendered 100% procedurally on HTML5 Canvas with synthesized WebAudio sound effects — zero external images, fonts, or dependencies.
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-best--spot--the--difference--game-orange)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400)
-[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![no build step](https://img.shields.io/badge/build-none%20needed-green)](#run-it)
+## Highlights
 
-Four pictures, printed twice. Eight sneaky differences in every copy.
-One of them is already staring at you — the title screen shows the two
-kitchen panels side by side with the cat's brand-new party hat circled
-in red pencil, and the first picture starts the moment you press play.
+- **4 Sunlit Illustrated Scenes × 8 Hilarious Differences (32 Visual Gags)**:
+  1. **Royal Tea Party** — A tuxedo cat's missing crown, a goldfish leaping from a teapot, a fried-egg wall clock, a rubber-ducky cake topper, a giraffe poking past the conservatory window, and more.
+  2. **Express Platform** — A bear conductor wearing a birthday cake, heart balloons rising from the locomotive chimney, a palm tree erupting out of a suitcase, a pigeon in red rain boots, and a destination board bound for the Moon.
+  3. **Chaotic Kitchen** — A chef fox tossing a beach ball, a frog relaxing in a copper stockpot, sneakers baking in the brick oven, a tennis racket on the pan rack, and a lobster making a getaway.
+  4. **Sunny Grand Gallery** — A T-Rex in star sunglasses, a marble bust blowing bubblegum, a cheeseburger in a gilt frame, a knight jamming on an electric guitar, and a hatching dinosaur egg.
+- **Click Either Panel**: Every difference can be clicked or tapped on **Panel A** or **Panel B**, with synchronized hand-drawn ink rings, sparkle bursts, and witty score floaters.
+- **Tactile Gameplay**: Score & streak multiplier, timer, generous Hint spotlight (`H`), audio toggle (`M`), scene jump (`1`–`4`), restart (`R`), and celebratory scene-complete postcards.
+- **Deterministic Screenshot Modes**:
+  - `/?shot=title` — Editorial cover poster with live mini teaser
+  - `/?shot=play` — Scene 1 active gameplay with 2 spotted gags
+  - `/?shot=platform` — Scene 2 (Express Platform) with active streak & hint beacon
+  - `/?shot=complete` — Scene completion postcard overlay
 
-![Second Look gameplay](screenshots/1-play.jpg)
+## Quick Start
 
-## How it plays
+Requires **Node.js 22+**.
 
-- **Four scenes, four moods**: a sunny kitchen (coral and teal), a night
-  platform (indigo and amber), a garden party (cream and green), and a
-  harbour morning (deep teal and coral). Each is drawn in code on a
-  canvas; the right-hand copy runs the same drawing with eight switches
-  flipped.
-- **Differences you can actually see**: a kettle changes colour, the
-  apples become oranges, a sunflower vanishes, the boat gets renamed
-  SS NOODLE. Whole objects and whole colours, readable at thumbnail
-  size — the hunt is in the looking, not in squinting at pixels.
-- **Click either picture.** Your cursor is mirrored in both panels, a
-  find gets circled in red pencil on both copies, and the spine between
-  the panels counts down what's still hiding. A ticker tells you what
-  changed ("The cat got a party hat.").
-- **Feedback with a pulse**: expanding rings, floating score, a streak
-  bonus that grows with consecutive finds, and a red cross plus a gentle
-  two-second cost for a wrong click. Three minutes per picture; the
-  timer only turns red in the last half minute.
-- **Hints that help**: three per picture, a pulsing gold ring on both
-  copies, minus forty points. Pause covers the pictures, so no peeking.
-- **Keyboard fully supported**: arrows or WASD move a crosshair, Tab
-  swaps panels, Enter guesses, H hints, P pauses, M mutes, R restarts.
-- **Sound is procedural** WebAudio — soft chimes that climb with your
-  streak, no audio files. Stars and a best score persist locally.
+```bash
+# Launch local server (default http://127.0.0.1:4173)
+npm run play
 
-![Title screen](screenshots/2-title.jpg)
-![Night Platform](screenshots/3-platform.jpg)
-![Scene complete](screenshots/4-complete.jpg)
-
-## Run it
-
-No build step, no dependencies. Serve the `game/` folder any way you
-like, or use the bundled server (Node 22+):
-
-```sh
-node serve.ts          # http://localhost:8321
+# Run entrypoint self-check & HTTP verification
+npm run hand-in
 ```
 
-Deterministic screenshot states are built in:
-`?shot=title`, `?shot=play`, `?shot=platform`, `?shot=complete`.
+## Controls
 
-## Hand-in
+| Input | Action |
+| --- | --- |
+| Click / Tap on Panel A or B | Spot a difference |
+| `H` | Trigger a visual hint spotlight |
+| `M` | Toggle procedural WebAudio sound |
+| `1` – `4` | Jump to Scene 1–4 |
+| `R` | Restart current scene |
+| `Enter` / `Space` | Start game or advance to next scene |
+| `Esc` | Return to title screen |
 
-```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-```
+## License
 
-This copies `game/` and `screenshots/` into `out/` and builds
-`out/dossier.json` with the vendored make.fun library under the same
-caps the scorer enforces.
-
-## Layout
-
-```
-main.ts                  hand-in entrypoint (guards + dossier)
-serve.ts                 local static server
-game/index.html          canvas shell
-game/src/main.js         engine: screens, input, scoring, sound
-game/src/scenes.js       the four pictures, each drawn twice from one function
-screenshots/             four renders of the real game
-vendor/makefun-game.ts   make.fun kit library, unchanged
-```
-
-## Design notes
-
-Print-shop proof sheets: cream paper, ink navy, one red pencil. The
-chrome stays quiet so the pictures carry the colour, and each scene
-owns a palette the others don't touch. UI never sits on top of the art —
-header, spine, and footer frame the panels instead of covering them.
+MIT — see [LICENSE](./LICENSE).

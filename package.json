@@ -1,1 +1,24 @@
-{"description":"Second Look — four pictures printed twice, eight sneaky differences in every copy. A spot-the-difference game for the make.fun bounty.","engines":{"node":">=22"},"license":"MIT","name":"second-look","private":true,"scripts":{"hand-in":"node main.ts","play":"node serve.ts"},"type":"module","version":"2.0.0"}
+{
+  "name": "second-look-v3",
+  "version": "3.0.0",
+  "description": "Second Look v3 — A high-contrast, comedic procedural spot-the-difference game with 4 illustrated scenes and 32 visual gags.",
+  "type": "module",
+  "main": "main.ts",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "play": "node serve.ts",
+    "start": "node serve.ts",
+    "hand-in": "node main.ts",
+    "verify": "node main.ts --check"
+  },
+  "keywords": [
+    "spot-the-difference",
+    "puzzle",
+    "canvas",
+    "procedural-art",
+    "browser-game"
+  ]
+}

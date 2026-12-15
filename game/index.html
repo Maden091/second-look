@@ -1,25 +1,170 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Second Look — spot the sneaky eight</title>
-<style>
-  html, body { margin: 0; height: 100%; background: #22304a; }
-  body { display: grid; place-items: center; }
-  canvas {
-    display: block;
-    width: min(100vw, calc(100vh * 1280 / 760));
-    height: auto;
-    aspect-ratio: 1280 / 760;
-    touch-action: manipulation;
-    cursor: pointer;
-  }
-</style>
-</head>
-<body>
-<canvas id="stage" width="1280" height="760"
-  aria-label="Second Look, a spot-the-difference game. Click a difference in either picture."></canvas>
-<script type="module" src="./src/main.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Second Look — Comedic Spot the Difference</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- TITLE SCREEN -->
+    <main id="title-screen" class="screen">
+      <section class="title-poster" aria-label="Second Look Title Poster">
+        <div class="title-copy">
+          <div class="eyebrow-badge">4 Scenes · 32 Visual Gags</div>
+          <div class="masthead-wrap">
+            <h1 class="masthead">
+              SECOND
+              <span>LOOK</span>
+            </h1>
+            <svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true">
+              <circle cx="32" cy="32" r="22" fill="#FCE38A" stroke="#1D1A2B" stroke-width="4.5" />
+              <circle cx="32" cy="32" r="14" fill="#FFFFFF" stroke="#1D1A2B" stroke-width="3" />
+              <circle cx="35" cy="31" r="6" fill="#1D1A2B" />
+              <circle cx="32" cy="28" r="2.4" fill="#FFFFFF" />
+              <line
+                x1="48"
+                y1="48"
+                x2="65"
+                y2="65"
+                stroke="#1D1A2B"
+                stroke-width="9"
+                stroke-linecap="round"
+              />
+              <line
+                x1="48"
+                y1="48"
+                x2="65"
+                y2="65"
+                stroke="#E64B3C"
+                stroke-width="4.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <p class="title-sub">
+            Spot 8 absurd changes in each hand-inked scene. Click either panel before your streak cools off.
+          </p>
+          <button id="btn-start" class="btn-primary" type="button">
+            <span>Play Now</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <div id="title-scene-chips" class="title-scenes" aria-label="Jump to scene"></div>
+        </div>
+
+        <div class="title-visual">
+          <div class="teaser-stage">
+            <div class="teaser-card card-a">
+              <div class="teaser-tag">ORIGINAL</div>
+              <canvas id="teaser-a" class="teaser-canvas" width="310" height="280"></canvas>
+            </div>
+            <div class="teaser-card card-b">
+              <div class="teaser-tag">SECOND LOOK</div>
+              <canvas id="teaser-b" class="teaser-canvas" width="310" height="280"></canvas>
+            </div>
+          </div>
+          <div class="teaser-caption">Missing crown? Leaping teapot trout? Look twice!</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- GAMEPLAY SCREEN -->
+    <section id="game-screen" class="screen hidden" aria-label="Gameplay">
+      <header class="hud-bar">
+        <div class="hud-left">
+          <button id="btn-home" class="brand-btn" type="button" title="Return to Title (Esc)">
+            SECOND LOOK
+          </button>
+          <div class="scene-pill">
+            <span id="hud-scene-num" class="scene-num">1/4</span>
+            <span id="hud-scene-title">Royal Tea Party</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="progress-dots" class="progress-dots" aria-label="Found differences progress"></div>
+        </div>
+
+        <div class="hud-right">
+          <div class="stat-pill" title="Elapsed Time">
+            <span class="stat-label">Time</span>
+            <span id="hud-timer">00:00</span>
+          </div>
+          <div class="stat-pill" title="Score and Streak">
+            <span class="stat-label">Score</span>
+            <span id="hud-score">0</span>
+            <span id="hud-streak" class="streak-badge hidden">2×</span>
+          </div>
+          <button id="btn-hint" class="hud-btn hint-btn" type="button" title="Highlight a difference (H)">
+            <span>Hint</span>
+            <span id="hud-hints-left">(3)</span>
+          </button>
+          <button id="btn-restart" class="hud-btn" type="button" title="Restart Scene (R)">
+            Restart
+          </button>
+          <button id="btn-mute" class="hud-btn" type="button" title="Toggle Sound (M)">
+            SFX On
+          </button>
+        </div>
+      </header>
+
+      <div class="stage-wrap">
+        <div id="frame-a" class="board-frame panel-a">
+          <div class="panel-label">Original</div>
+          <canvas id="canvas-a" class="game-canvas" width="600" height="540"></canvas>
+        </div>
+        <div id="frame-b" class="board-frame panel-b">
+          <div class="panel-label">Second Look</div>
+          <canvas id="canvas-b" class="game-canvas" width="600" height="540"></canvas>
+        </div>
+      </div>
+
+      <footer class="bottom-strip">
+        <div id="quip-bar" class="quip-text">
+          Spot all 8 absurd changes — click or tap on either panel!
+        </div>
+        <div class="bottom-controls">
+          <div id="scene-switcher" class="bottom-controls" aria-label="Scene selector"></div>
+          <span class="kbd-hint">H Hint · R Restart · M Sound · 1-4 Scenes</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- SCENE COMPLETE OVERLAY -->
+    <div id="complete-overlay" class="complete-overlay hidden" role="dialog" aria-modal="true">
+      <div class="complete-card">
+        <div id="complete-ribbon" class="complete-ribbon">All 8 Spotted!</div>
+        <h2 id="complete-title" class="complete-title">Royal Tea Party Cleared</h2>
+        <div id="complete-stars" class="stars-row" aria-label="Star rating"></div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-box-label">Time</div>
+            <div id="stat-time" class="stat-box-value">00:46</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-label">Score</div>
+            <div id="stat-score" class="stat-box-value">1,350</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-label">Best Streak</div>
+            <div id="stat-streak" class="stat-box-value">6×</div>
+          </div>
+        </div>
+        <div id="complete-highlight" class="complete-highlight">
+          Top gag: That is definitely not Earl Grey leaping from the spout!
+        </div>
+        <div class="complete-actions">
+          <button id="btn-next-scene" class="btn-primary" type="button">
+            <span>Next Scene</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button id="btn-complete-home" class="btn-secondary" type="button">
+            All Scenes
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
 </html>

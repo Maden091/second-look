@@ -1,1 +1,29 @@
-[{"name":"1-play.jpg","query":"?shot=play"},{"name":"2-title.jpg","query":"?shot=title"},{"name":"3-platform.jpg","query":"?shot=platform"},{"name":"4-complete.jpg","query":"?shot=complete"}]
+{
+  "viewport": {
+    "width": 1280,
+    "height": 760
+  },
+  "waitMs": 350,
+  "shots": [
+    {
+      "name": "title",
+      "url": "/?shot=title",
+      "description": "Cover poster with bold Second Look masthead, single Start CTA, and live mini teaser of the Royal Tea Party scene."
+    },
+    {
+      "name": "play",
+      "url": "/?shot=play",
+      "description": "Active gameplay in Scene 1 (Royal Tea Party) with 2 differences spotted, crisp ink rings, and 6 bold comedic gags visible."
+    },
+    {
+      "name": "platform",
+      "url": "/?shot=platform",
+      "description": "Mid-game showcase in Scene 2 (Express Platform) with 3 spotted differences, active streak, and golden hint beacon."
+    },
+    {
+      "name": "complete",
+      "url": "/?shot=complete",
+      "description": "Celebratory scene-complete postcard overlay with 3-star stamp, time/score/streak summary, and Next Scene CTA."
+    }
+  ]
+}
